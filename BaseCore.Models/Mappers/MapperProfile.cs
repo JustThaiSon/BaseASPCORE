@@ -10,7 +10,7 @@ namespace BaseCore.Models.Mappers
         {
 
             CreateMap<GetListProductDAL, GetListProductRes>();
-            CreateMap<ProductStoreResult, GetListProductRes>();
+            CreateMap<GetProductDetailDAL, GetListProductRes>();
         }
     }
 }

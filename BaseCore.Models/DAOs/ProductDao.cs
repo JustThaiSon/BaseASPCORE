@@ -8,6 +8,7 @@ using NpgsqlTypes;
 using System.Data;
 using BaseCore.Helpers.Utils;
 using ProductListDal = BaseCore.Models.DALs.ProductDAL.GetListProductDAL;
+using BaseCore.Models.DALs.ProductDAL;
 
 namespace BaseCore.Models.DAOs;
 
@@ -54,7 +55,7 @@ public sealed class ProductDao : IProductDao
         }
     }
 
-    public ProductStoreResult? GetById(long productId, out int respon)
+    public GetProductDetailDAL? GetById(long productId, out int respon)
     {
         PostgreSqlDbHelper? db = null;
         respon = ServerErrorCode;
@@ -68,7 +69,7 @@ public sealed class ProductDao : IProductDao
             };
 
             db = new PostgreSqlDbHelper(_connectionString);
-            var result = db.GetInstanceSP<ProductStoreResult>("public.sp_product_get_by_id", pars);
+            var result = db.GetInstanceSP<GetProductDetailDAL>("public.sp_product_get_by_id", pars);
             respon = ConvertUtil.ToInt(pars[1].Value);
             return result;
         }
@@ -106,7 +107,7 @@ public sealed class ProductDao : IProductDao
             };
 
             db = new PostgreSqlDbHelper(_connectionString);
-            db.GetInstanceSP<ProductMutationResult>("public.sp_product_create", pars);
+            db.GetInstanceSP<ProductMutationDAL>("public.sp_product_create", pars);
 
             productId = ConvertUtil.ToLong(pars[5].Value);
             respon = ConvertUtil.ToInt(pars[6].Value);
@@ -141,7 +142,7 @@ public sealed class ProductDao : IProductDao
             };
 
             db = new PostgreSqlDbHelper(_connectionString);
-            db.GetInstanceSP<ProductMutationResult>("public.sp_product_update", pars);
+            db.GetInstanceSP<ProductMutationDAL>("public.sp_product_update", pars);
             respon = ConvertUtil.ToInt(pars[6].Value);
         }
         catch
@@ -169,7 +170,7 @@ public sealed class ProductDao : IProductDao
             };
 
             db = new PostgreSqlDbHelper(_connectionString);
-            db.GetInstanceSP<ProductMutationResult>("public.sp_product_delete", pars);
+            db.GetInstanceSP<ProductMutationDAL>("public.sp_product_delete", pars);
             respon = ConvertUtil.ToInt(pars[1].Value);
         }
         catch
