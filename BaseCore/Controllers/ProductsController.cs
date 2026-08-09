@@ -38,7 +38,7 @@ public class ProductsController : ControllerBase
         [FromBody] UpdateProductReq model) =>
         await _productService.Update(model);
 
-    [HttpPost("deleteeeeeeeeeeeeee")]
+    [HttpPost("delete")]
     public async Task<CommonResponse<bool>> Delete(
         [FromBody] ProductIdReq model) =>
         await _productService.Delete(model);
